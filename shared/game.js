@@ -18,27 +18,27 @@ export const CHARACTERS = {
   goyang: {
     name: '고양고양이', region: '고양시', hp: 100, speed: 7.6, mouthY: 1.16,
     desc: '털뭉치를 따다닥 연사하는 하얀 고양이',
-    attack: { name: '냥냥 연사', cd: 0.12, count: 1, spread: 0, jitter: 0.045, speed: 36, life: 0.7, dmg: 8, radius: 0.22 },
+    attack: { name: '냥냥 연사', cd: 0.12, count: 1, spread: 0, jitter: 0.06, speed: 36, life: 0.55, dmg: 6, radius: 0.22 },
   },
   suwon: {
     name: '수원이', region: '수원시', hp: 110, speed: 7.2, mouthY: 1.38,
     desc: '개굴! 물대포로 상대를 밀어내는 개구리',
-    attack: { name: '개굴 물대포', cd: 0.3, count: 1, spread: 0, jitter: 0.02, speed: 26, life: 0.8, dmg: 13, radius: 0.45, knock: 9 },
+    attack: { name: '개굴 물대포', cd: 0.28, count: 1, spread: 0, jitter: 0.02, speed: 28, life: 0.8, dmg: 15, radius: 0.45, knock: 9 },
   },
   joayong: {
     name: '조아용', region: '용인시', hp: 110, speed: 7.2, mouthY: 1.18,
     desc: '가까이서 불을 뿜는 아기 용',
-    attack: { name: '용의 브레스', cd: 0.12, count: 3, spread: 0.34, jitter: 0.08, speed: 17, life: 0.42, dmg: 5, radius: 0.5 },
+    attack: { name: '용의 브레스', cd: 0.14, count: 3, spread: 0.34, jitter: 0.08, speed: 18, life: 0.45, dmg: 4, radius: 0.5 },
   },
   podong: {
     name: '포동이', region: '안양시', hp: 100, speed: 7.0, mouthY: 1.07,
     desc: '포도알을 퉤! 뱉어 터뜨리는 포도송이',
-    attack: { name: '포도알 폭탄', cd: 0.9, count: 1, spread: 0, jitter: 0, speed: 21, life: 2.5, dmg: 10, radius: 0.4, gravity: 22, lift: 0.35, splash: { r: 3.2, dmg: 40 } },
+    attack: { name: '포도알 폭탄', cd: 0.9, count: 1, spread: 0, jitter: 0, speed: 21, life: 2.5, dmg: 8, radius: 0.4, gravity: 22, lift: 0.35, splash: { r: 3.2, dmg: 36 } },
   },
   bonggong: {
     name: '봉공이', region: '경기도', hp: 100, speed: 7.4, mouthY: 1.19,
     desc: '입김으로 번개구름을 불어 보내는 경기도 대표',
-    attack: { name: '구름 폭탄', cd: 1.1, count: 1, spread: 0, jitter: 0, speed: 11, life: 1.3, dmg: 0, radius: 0.6, splash: { r: 3.8, dmg: 34 }, endBoom: true },
+    attack: { name: '구름 폭탄', cd: 0.95, count: 1, spread: 0, jitter: 0, speed: 13, life: 1.2, dmg: 0, radius: 0.6, splash: { r: 3.8, dmg: 38 }, endBoom: true },
   },
   koriyo: {
     name: '코리요', region: '화성시', hp: 90, speed: 7.6, mouthY: 1.15,
@@ -46,14 +46,14 @@ export const CHARACTERS = {
     attack: { name: '코리요 빔', cd: 0.75, count: 1, spread: 0, jitter: 0, speed: 75, life: 0.6, dmg: 30, radius: 0.28, pierce: true },
   },
   yeoju: {
-    name: '여주뭉치', region: '여주시', hp: 160, speed: 6.4, mouthY: 1.33,
+    name: '여주뭉치', region: '여주시', hp: 160, speed: 6.8, mouthY: 1.33,
     desc: '포효 충격파로 주변을 날려버리는 이끼 뭉치',
-    attack: { name: '뭉치 충격파', cd: 1.0, count: 1, spread: 0, jitter: 0, speed: 15, life: 0.38, dmg: 32, radius: 1.6, knock: 14, pierce: true },
+    attack: { name: '뭉치 충격파', cd: 0.85, count: 1, spread: 0, jitter: 0, speed: 15, life: 0.46, dmg: 32, radius: 1.6, knock: 7, pierce: true },
   },
   kkasan: {
     name: '까산이', region: '오산시', hp: 100, speed: 7.4, mouthY: 1.07,
     desc: '깃털을 다섯 갈래로 뱉는 까마귀',
-    attack: { name: '깃털 산탄', cd: 0.6, count: 5, spread: 0.5, jitter: 0.04, speed: 28, life: 0.45, dmg: 8, radius: 0.3 },
+    attack: { name: '깃털 산탄', cd: 0.7, count: 5, spread: 0.5, jitter: 0.04, speed: 28, life: 0.45, dmg: 7, radius: 0.3 },
   },
 };
 export const CHAR_IDS = Object.keys(CHARACTERS);
