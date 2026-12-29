@@ -2,7 +2,7 @@ import { defineServer, defineRoom, Room } from 'colyseus';
 import { schema, t } from '@colyseus/schema';
 import {
   CHARACTERS, CHAR_IDS, MAX_PLAYERS, SPAWNS, KILL_GOAL, MATCH_SEC, RESPAWN_SEC, TEAM_NAMES,
-  PLAYER_RADIUS, projectileBlocked, mouthPos, shotDirections, resolveCircle,
+  PLAYER_RADIUS, projectileBlocked, mouthPos, shotDirections, resolveCircle, stepProjectile, inPuddle,
 } from '../shared/game.js';
 
 const Player = schema({
@@ -35,6 +35,7 @@ class BattleRoom extends Room {
     this.state.mode = options.mode === 'team' ? 'team' : 'ffa';
     this.state.phase = 'waiting';
     this.projectiles = [];
+    this.puddles = [];
     this.nextProj = 1;
     this.meta = new Map(); // sessionId -> { lastFire, invulnUntil, lastMove }
     this.now = 0;
@@ -207,8 +208,7 @@ class BattleRoom extends Room {
       const h = dt / steps;
       let done = false;
       for (let i = 0; i < steps && !done; i++) {
-        pr.vy -= (a.gravity || 0) * h;
-        pr.x += pr.vx * h; pr.y += pr.vy * h; pr.z += pr.vz * h;
+        stepProjectile(pr, a, h);
         pr.life -= h;
         // 플레이어 명중
         this.state.players.forEach((p, id) => {
@@ -225,10 +225,31 @@ class BattleRoom extends Room {
       }
       if (done) {
         if (a.splash) this.explode(pr, pr.x, pr.y, pr.z);
+        if (a.puddle) this.addPuddle(pr);
         if (!pr.silent) this.broadcast('impact', { id: pr.id, c: pr.char, x: +pr.x.toFixed(2), y: +pr.y.toFixed(2), z: +pr.z.toFixed(2) });
       } else alive.push(pr);
     }
     this.projectiles = alive;
+    this.tickPuddles(dt);
+  }
+
+  addPuddle(pr) {
+    const s = CHARACTERS[pr.char].attack.puddle;
+    const pd = { owner: pr.owner, team: pr.team, char: pr.char, x: pr.x, y: 0, z: pr.z, r: s.r, until: this.now + s.dur, acc: new Map() };
+    this.puddles.push(pd);
+    this.broadcast('puddle', { x: +pd.x.toFixed(2), z: +pd.z.toFixed(2), r: s.r, d: s.dur, o: pr.owner, t: pr.team, s: s.slow });
+  }
+
+  tickPuddles(dt) {
+    this.puddles = this.puddles.filter((pd) => pd.until > this.now);
+    for (const pd of this.puddles) {
+      const s = CHARACTERS[pd.char].attack.puddle;
+      this.state.players.forEach((p, id) => {
+        if (!inPuddle(pd, p.x, p.y, p.z) || !this.canHurt(pd, id, p)) return;
+        const v = (pd.acc.get(id) || 0) + s.dps * dt;
+        if (v >= 4) { pd.acc.set(id, v - 4); this.damage(id, p, 4, pd, null); } else pd.acc.set(id, v);
+      });
+    }
   }
 
   // ---------- 경기 흐름 ----------
@@ -252,7 +273,7 @@ class BattleRoom extends Room {
   startMatch() {
     const s = this.state;
     s.phase = 'playing'; s.timeLeft = MATCH_SEC; s.score0 = 0; s.score1 = 0; s.winner = '';
-    this.projectiles = [];
+    this.projectiles = []; this.puddles = [];
     s.players.forEach((p, id) => { p.kills = 0; p.deaths = 0; this.respawn(id); });
     this.broadcast('announce', { text: '경기 시작!' });
   }
