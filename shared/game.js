@@ -11,70 +11,24 @@ export const KILL_GOAL = { ffa: 15, team: 30 };
 export const TEAM_NAMES = ['빨강팀', '파랑팀'];
 export const TEAM_COLORS = ['#ff6b6b', '#4dabf7'];
 
-// attack: 입에서 발사되는 공격 정의
-//  count/spread: 부채꼴 발사, jitter: 랜덤 흔들림, lift: 위로 띄우는 정도(포물선)
-//  splash: 폭발 범위 피해, knock: 넉백, pierce: 관통
+// 밸런스 패치: 모든 캐릭터가 똑같은 입 공격(곧게 날아가는 탄 1발)을 쓴다.
+// 캐릭터마다 다른 건 공격 이름과 탄 색깔뿐. 판정·쿨다운·피해량은 ATTACK 하나로 통일.
+export const ATTACK = { cd: 0.35, speed: 32, life: 1.0, dmg: 12, radius: 0.3, jitter: 0.015 };
+
+const C = (name, region, hp, speed, mouthY, desc, atk, color) => ({ name, region, hp, speed, mouthY, desc, color, attack: { ...ATTACK, name: atk } });
 export const CHARACTERS = {
-  goyang: {
-    name: '고양고양이', region: '고양시', hp: 100, speed: 7.6, mouthY: 1.16,
-    desc: '털뭉치를 따다닥 연사하는 하얀 고양이',
-    attack: { name: '냥냥 연사', cd: 0.12, count: 1, spread: 0, jitter: 0.06, speed: 36, life: 0.55, dmg: 6, radius: 0.22 },
-  },
-  suwon: {
-    name: '수원이', region: '수원시', hp: 110, speed: 7.2, mouthY: 1.38,
-    desc: '개굴! 물대포로 상대를 밀어내는 개구리',
-    attack: { name: '개굴 물대포', cd: 0.28, count: 1, spread: 0, jitter: 0.02, speed: 28, life: 0.8, dmg: 15, radius: 0.45, knock: 9 },
-  },
-  joayong: {
-    name: '조아용', region: '용인시', hp: 110, speed: 7.2, mouthY: 1.18,
-    desc: '가까이서 불을 뿜는 아기 용',
-    attack: { name: '용의 브레스', cd: 0.14, count: 3, spread: 0.34, jitter: 0.08, speed: 18, life: 0.45, dmg: 4, radius: 0.5 },
-  },
-  podong: {
-    name: '포동이', region: '안양시', hp: 100, speed: 7.0, mouthY: 1.07,
-    desc: '포도알을 퉤! 뱉어 터뜨리는 포도송이',
-    attack: { name: '포도알 폭탄', cd: 0.9, count: 1, spread: 0, jitter: 0, speed: 21, life: 2.5, dmg: 8, radius: 0.4, gravity: 22, lift: 0.35, splash: { r: 3.2, dmg: 36 } },
-  },
-  bonggong: {
-    name: '봉공이', region: '경기도', hp: 100, speed: 7.4, mouthY: 1.19,
-    desc: '입김으로 번개구름을 불어 보내는 경기도 대표',
-    attack: { name: '구름 폭탄', cd: 0.95, count: 1, spread: 0, jitter: 0, speed: 13, life: 1.2, dmg: 0, radius: 0.6, splash: { r: 3.8, dmg: 38 }, endBoom: true },
-  },
-  koriyo: {
-    name: '코리요', region: '화성시', hp: 90, speed: 7.6, mouthY: 1.15,
-    desc: '입에서 레이저를 쏘는 화성의 저격수',
-    attack: { name: '코리요 빔', cd: 0.75, count: 1, spread: 0, jitter: 0, speed: 75, life: 0.6, dmg: 30, radius: 0.28, pierce: true },
-  },
-  yeoju: {
-    name: '여주뭉치', region: '여주시', hp: 160, speed: 6.8, mouthY: 1.33,
-    desc: '포효 충격파로 주변을 날려버리는 이끼 뭉치',
-    attack: { name: '뭉치 충격파', cd: 0.85, count: 1, spread: 0, jitter: 0, speed: 15, life: 0.46, dmg: 32, radius: 1.6, knock: 7, pierce: true },
-  },
-  kkasan: {
-    name: '까산이', region: '오산시', hp: 100, speed: 7.4, mouthY: 1.07,
-    desc: '깃털을 다섯 갈래로 뱉는 까마귀',
-    attack: { name: '깃털 산탄', cd: 0.7, count: 5, spread: 0.5, jitter: 0.04, speed: 28, life: 0.45, dmg: 7, radius: 0.3 },
-  },
-  danggeun: {
-    name: '당근이', region: '당근', hp: 100, speed: 7.4, mouthY: 0.95,
-    desc: '점점 빨라지는 당근 미사일을 쏘는 동네 당근',
-    attack: { name: '당근 미사일', cd: 0.6, count: 1, spread: 0, jitter: 0.02, speed: 12, accel: 55, maxSpeed: 42, life: 1.0, dmg: 14, radius: 0.3, splash: { r: 2.0, dmg: 14 } },
-  },
-  choonsik: {
-    name: '춘식이', region: '카카오', hp: 130, speed: 6.8, mouthY: 1.02,
-    desc: '군고구마를 데굴데굴 굴려 보내는 통통한 고양이',
-    attack: { name: '군고구마 데굴', cd: 0.8, count: 1, spread: 0, jitter: 0, speed: 19, life: 2.0, dmg: 28, radius: 0.45, gravity: 24, lift: 0.22, bounce: 0.62, knock: 4 },
-  },
-  goodoil: {
-    name: '구도일', region: 'S-OIL', hp: 105, speed: 7.2, mouthY: 0.99,
-    desc: '기름 웅덩이로 상대를 미끄러지게 하는 기름방울',
-    attack: { name: '기름 웅덩이', cd: 1.0, count: 1, spread: 0, jitter: 0, speed: 20, life: 2.5, dmg: 12, radius: 0.4, gravity: 22, lift: 0.3, puddle: { r: 3.0, dur: 4, dps: 12, slow: 0.45 } },
-  },
-  kodee: {
-    name: 'Kodee', region: 'Kotlin', hp: 95, speed: 7.8, mouthY: 1.06,
-    desc: '공중에서 suspend 했다가 resume 하는 코루틴 탄',
-    attack: { name: '코루틴 suspend', cd: 0.5, count: 1, spread: 0, jitter: 0.01, speed: 22, life: 1.1, dmg: 20, radius: 0.32, suspend: { at: 0.18, dur: 0.3, boost: 2.2 } },
-  },
+  goyang: C('고양고양이', '고양시', 100, 7.6, 1.16, '털뭉치를 퉤! 뱉는 하얀 고양이', '냥냥 털뭉치', '#f1f3f5'),
+  suwon: C('수원이', '수원시', 110, 7.2, 1.38, '개굴! 물방울을 쏘는 개구리', '개굴 물방울', '#74c0fc'),
+  joayong: C('조아용', '용인시', 110, 7.2, 1.18, '불덩이를 뿜는 아기 용', '용의 불덩이', '#ff922b'),
+  podong: C('포동이', '안양시', 100, 7.0, 1.07, '포도알을 뱉는 포도송이', '포도알', '#8b6fd6'),
+  bonggong: C('봉공이', '경기도', 100, 7.4, 1.19, '입김으로 구름을 쏘는 경기도 대표', '구름 입김', '#ffe066'),
+  koriyo: C('코리요', '화성시', 90, 7.6, 1.15, '입에서 별빛을 쏘는 화성 친구', '코리요 별빛', '#ffd43b'),
+  yeoju: C('여주뭉치', '여주시', 160, 6.8, 1.33, '이끼 뭉치를 날리는 여주 친구', '이끼 뭉치', '#69db7c'),
+  kkasan: C('까산이', '오산시', 100, 7.4, 1.07, '깃털을 뱉는 까마귀', '깃털', '#5c5470'),
+  danggeun: C('당근이', '당근', 100, 7.4, 0.95, '당근을 쏘는 동네 당근', '당근 미사일', '#ff6f0f'),
+  choonsik: C('춘식이', '카카오', 130, 6.8, 1.02, '군고구마를 던지는 통통한 고양이', '군고구마', '#c77d3a'),
+  goodoil: C('구도일', 'S-OIL', 105, 7.2, 0.99, '기름방울을 쏘는 기름방울', '기름방울', '#3b3a45'),
+  kodee: C('Kodee', 'Kotlin', 95, 7.8, 1.06, '코루틴 탄을 쏘는 Kotlin 마스코트', '코루틴 탄', '#9b5cff'),
 };
 export const CHAR_IDS = Object.keys(CHARACTERS);
 
@@ -164,25 +118,10 @@ export function projectileBlocked(x, y, z, rad) {
   return false;
 }
 
-// 투사체 한 스텝 (서버·클라이언트 공통). p: {x,y,z,vx,vy,vz,age}. 멈춰 있으면 'hold'
-export function stepProjectile(p, a, h) {
-  p.age = (p.age || 0) + h;
-  const s = a.suspend;
-  if (s && !p.resumed) {
-    if (p.age >= s.at + s.dur) { p.vx *= s.boost; p.vy *= s.boost; p.vz *= s.boost; p.resumed = true; }
-    else if (p.age >= s.at) return 'hold';
-  }
-  if (a.accel) {
-    const sp = Math.hypot(p.vx, p.vy, p.vz);
-    if (sp > 0 && sp < a.maxSpeed) { const k = Math.min(a.maxSpeed, sp + a.accel * h) / sp; p.vx *= k; p.vy *= k; p.vz *= k; }
-  }
-  p.vy -= (a.gravity || 0) * h;
+// 투사체 한 스텝 (직선 비행)
+export function stepProjectile(p, h) {
   p.x += p.vx * h; p.y += p.vy * h; p.z += p.vz * h;
-  if (a.bounce && p.y < a.radius && p.vy < 0) { p.y = a.radius; p.vy = -p.vy * a.bounce; p.vx *= 0.88; p.vz *= 0.88; }
 }
-
-// 웅덩이 안에 있는지
-export function inPuddle(pd, x, y, z) { return y < 0.6 && Math.hypot(x - pd.x, z - pd.z) < pd.r; }
 
 // 입 위치 (발 기준 y + mouthY(기본 1.0), 앞으로 0.75)
 export function mouthPos(x, y, z, ry, char) {
@@ -191,20 +130,10 @@ export function mouthPos(x, y, z, ry, char) {
   return [x + Math.sin(ry) * 0.75 * s, y + my, z + Math.cos(ry) * 0.75 * s];
 }
 
-// 발사 방향들 계산 (aim은 정규화된 벡터). rnd는 서버에서만 랜덤, 클라 미리보기는 0.
-export function shotDirections(char, aim, rnd = Math.random) {
-  const a = CHARACTERS[char].attack;
-  const out = [];
-  let [dx, dy, dz] = aim;
-  if (a.lift) { dy += a.lift; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l; }
-  for (let i = 0; i < a.count; i++) {
-    const off = a.count > 1 ? (i / (a.count - 1) - 0.5) * a.spread : 0;
-    const yaw = off + (rnd() - 0.5) * 2 * a.jitter;
-    const pitch = (rnd() - 0.5) * 2 * a.jitter;
-    const c = Math.cos(yaw), s = Math.sin(yaw);
-    let x = dx * c + dz * s, z = -dx * s + dz * c, y = dy + pitch;
-    const l = Math.hypot(x, y, z);
-    out.push([x / l, y / l, z / l]);
-  }
-  return out;
+// 발사 방향 (aim은 정규화된 벡터). 살짝 흔들림만 준다.
+export function shotDirection(aim, rnd = Math.random) {
+  const j = ATTACK.jitter;
+  const x = aim[0] + (rnd() - 0.5) * 2 * j, y = aim[1] + (rnd() - 0.5) * 2 * j, z = aim[2] + (rnd() - 0.5) * 2 * j;
+  const l = Math.hypot(x, y, z);
+  return [x / l, y / l, z / l];
 }

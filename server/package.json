@@ -9,15 +9,14 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "@colyseus/schema": "^5.0.53",
-    "colyseus": "^0.18.12"
-  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
 }
